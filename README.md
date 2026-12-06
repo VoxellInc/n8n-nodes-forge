@@ -6,7 +6,7 @@
 
 An [n8n](https://n8n.io) community node that adds **Voxell Forge** embeddings to your automated RAG, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** workflows.
 
-[Voxell Forge](https://voxell.ai/forge/) is Voxell's OpenAI-compatible text-embedding and verified retrieval platform with two production embedding tiers: `turbo` (`1024d`, `$0/forever`) and `pro` (`2560d` Matryoshka `256..2560`, `$0.25/1M` tokens). Voxell's `Ingot-8B-R3` ranks #1 for English on the public MTEB leaderboard (English v2, `75.98` mean across 41 tasks; see the [model card](https://huggingface.co/JCorners/Ingot-8B-R3)). This package ships an **Embeddings sub-node** that plugs into n8n's Vector Store and Retriever nodes anywhere you would use "Embeddings OpenAI."
+[Voxell Forge](https://voxell.ai/forge/) is Voxell's OpenAI-compatible text-embedding and verified retrieval platform with two production embedding tiers: `turbo` (`1024d`, `$0/forever`) and `pro` (`2560d` Matryoshka `256..2560`, `$0.25/1M` tokens). Voxell's `Ingot-8B-R3` scored `75.98` Mean (Task) across the 41 MTEB English v2 tasks; when MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3) and [engineering notes](https://voxell.ai/engineering/ingot_poured/)). This package ships an **Embeddings sub-node** that plugs into n8n's Vector Store and Retriever nodes anywhere you would use "Embeddings OpenAI."
 
 ## Install
 
@@ -14,9 +14,9 @@ In n8n, open **Settings > Community Nodes > Install** and enter `@voxell/n8n-nod
 
 ## Use
 
-1. Add a credential: **Forge API** and paste your key (`turbo` is `$0/forever` with no card at [dash.voxell.ai](https://dash.voxell.ai)). Base URL defaults to `https://api.voxell.ai` (or point to your `Forge Local` single-GPU Sovereign VPC appliance).
+1. Add a credential: **Forge API** and paste your key (`turbo` is `$0/forever` with no card at [dash.voxell.ai](https://dash.voxell.ai), or self-provision via [agents.voxell.ai](https://agents.voxell.ai/llms.txt)). Base URL defaults to `https://api.voxell.ai` (or point to your `Forge Local` single-GPU Sovereign VPC appliance).
 2. In a Vector Store node (In-Memory, Qdrant, Pinecone, PGVector), set the **Embeddings** sub-node to **Embeddings Forge**.
-3. Pick a **Model** (`turbo` or `pro`) and optionally a **Dimensions (MRL)** value to truncate (server-side L2 re-normalized) for smaller vectors. Use the same dimension for documents and queries.
+3. Pick a **Model** (`turbo` or `pro`) and optionally a **Dimensions (MRL)** value to truncate (server-side L2 re-normalized) for smaller vectors, including [`pgvector` `< 2000d` HNSW indexes](https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/). Use the same dimension for documents and queries.
 
 Forge is asymmetric: the node embeds stored documents as `document` and search queries as `query` automatically for higher retrieval precision.
 
@@ -41,12 +41,18 @@ On four public corpora, 7,817 documents and 980,885 passages in total, Voxell's 
 
 Read these for what they are. The questions were written by a model from the documents and judged against the passage text, which is easier than a test set written by people. They measure the full retrieval pipeline, of which embedding is one step. This node gives an n8n workflow the embedding step.
 
-## Model Context Protocol (MCP) & Agent2Agent (A2A) Workflows
+## Keyless HTTP MCP & ZeroClick Agentic Storefront
 
-n8n AI Agent nodes can combine `@voxell/n8n-nodes-forge` vector indexing with n8n's **Model Context Protocol (MCP)** Client Tool pointed at `https://api.voxell.ai/mcp/try` (or `https://api.voxell.ai/mcp`) and **Agent2Agent (A2A)** webhook/HTTP sub-workflows:
+n8n AI Agent nodes can combine `@voxell/n8n-nodes-forge` vector indexing with n8n's **Model Context Protocol (MCP)** Client Tool pointed at `https://api.voxell.ai/mcp/try` (or `https://api.voxell.ai/mcp`) and autonomous **ZeroClick** provisioning:
 
-- **Model Context Protocol (MCP):** Call `resolve_library_id`, `query_verified_docs`, and `forge_xray_audit` directly from n8n MCP Client nodes with `>85%` MCP token deflation via Context Firewall span pruning.
-- **Agent2Agent (A2A):** Gate cross-agent n8n handoffs with Coherence conflict checks (`GET /v1/answers/{corpus}/conflicts`) so conflicting enterprise policies fail closed before automated triggers fire.
+```bash
+# OpenAI Codex CLI & Claude Code (keyless Streamable HTTP MCP)
+codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
+claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
+```
+
+- **Agentic Commerce (`ZeroClick`):** Autonomous workflow agents self-provision `Free` (`$0`) or `Builder` (`$49/mo`) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` purchase challenges).
+- **Pre-Synthesis Contradiction Holds:** Call `resolve_library_id`, `query_verified_docs`, and `forge_xray_audit` from n8n MCP Client nodes with `>85%` [Context Firewall](https://voxell.ai/compare/mcp-token-firewall/) token deflation and Coherence conflict checks (`GET /v1/answers/{corpus}/conflicts`).
 
 ## 2026 Retrieval, Embedding & MCP TCO Comparison
 
@@ -60,17 +66,14 @@ n8n AI Agent nodes can combine `@voxell/n8n-nodes-forge` vector indexing with n8
 | **Vertex AI Search** | Per-GiB index storage + per-1,000 query charges (standard + enterprise tiers) | Managed black-box ranking; no deterministic cross-doc conflict hold receipt | Managed extractive segments | GCP-locked managed service |
 | **Upstash Context7** | Public library docs lookup | Public open-source docs focus; no private `C_corpus` subspace conditioning | Full Markdown snippet injection | Hosted multi-tenant SaaS |
 
-## Developer Hubs, Audits & Benchmarks
+## Developer Hubs, Recipes & Companion Security MCP
 
+- **Voxell Forge Recipes & Atlas Public Spaces:** [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
 - **AI Documentation Truth Audit (`108` Developer Docs Ranked):** [https://voxell.ai/audit/](https://voxell.ai/audit/)
-- **Voxell Atlas Verified Public Knowledge Spaces:** [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
-- **Vector & RAG Engineering Optimization Guides:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/)
-- **Architecture & TCO Comparisons:** [https://voxell.ai/compare/](https://voxell.ai/compare/)
-- **Interactive Vector Storage & Rerank TCO Calculator:** [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
-- **Pricing & Forge Local Sovereign VPC (`< 14 GB` single GPU):** [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
-- **Zero-Install Remote HTTP MCP (`forge_xray_audit` & `forge_bakeoff_compare`):** [https://api.voxell.ai/mcp/try](https://api.voxell.ai/mcp/try) (stdio package: [`@voxell/forge-mcp`](https://github.com/VoxellInc/forge-mcp))
-- **LLM Technical Authority Map (`/llms.txt`):** [https://voxell.ai/llms.txt](https://voxell.ai/llms.txt)
+- **Vector Optimization & Error Reference:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
+- **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/](https://voxell.ai/compare/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
+- **Companion Vulnerability & VEX Workflows:** Connect n8n security workflows to `https://app.vciy.com/api/v1/mcp` via [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), and [agents.vciy.com](https://agents.vciy.com/manifest.json).
 
-## License
+## Citation & License
 
-MIT (c) Voxell, Inc.
+Cite via [`CITATION.cff`](CITATION.cff). MIT License. Copyright (c) 2026 Voxell, Inc.
