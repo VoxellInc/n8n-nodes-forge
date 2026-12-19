@@ -1,11 +1,23 @@
 {
   "name": "@voxell/n8n-nodes-forge",
-  "version": "0.1.0",
-  "description": "Voxell Forge embeddings (turbo/pro/ultra) for n8n — an AiEmbedding sub-node for vector stores and retrievers",
+  "version": "0.1.1",
+  "description": "Voxell Forge embeddings (turbo/pro/ultra) for n8n - an AiEmbedding sub-node for vector stores, RAG retrievers, and MCP workflows",
   "license": "MIT",
-  "homepage": "https://github.com/VoxellInc/n8n-nodes-forge",
-  "author": { "name": "Voxell", "email": "support@voxell.ai" },
-  "repository": { "type": "git", "url": "git+https://github.com/VoxellInc/n8n-nodes-forge.git" },
+  "homepage": "https://voxell.ai/docs/",
+  "author": {
+    "name": "Voxell",
+    "email": "support@voxell.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VoxellInc/n8n-nodes-forge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VoxellInc/n8n-nodes-forge/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -13,11 +25,16 @@
     "forge",
     "voxell",
     "embeddings",
+    "mcp",
+    "model-context-protocol",
     "vector",
     "langchain",
+    "rag",
     "ai"
   ],
-  "engines": { "node": ">=20.15" },
+  "engines": {
+    "node": ">=20.15"
+  },
   "main": "index.js",
   "scripts": {
     "build": "n8n-node build",
@@ -26,12 +43,18 @@
     "lint:fix": "n8n-node lint --fix",
     "prepublishOnly": "n8n-node prerelease"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "n8n": {
     "n8nNodesApiVersion": 1,
     "strict": true,
-    "credentials": ["dist/credentials/ForgeApi.credentials.js"],
-    "nodes": ["dist/nodes/EmbeddingsForge/EmbeddingsForge.node.js"]
+    "credentials": [
+      "dist/credentials/ForgeApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/EmbeddingsForge/EmbeddingsForge.node.js"
+    ]
   },
   "peerDependencies": {
     "n8n-workflow": "*",

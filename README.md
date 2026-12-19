@@ -1,12 +1,12 @@
 # @voxell/n8n-nodes-forge
 
-[![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell-ai/)
+[![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell.ai/)
 [![npm version](https://img.shields.io/npm/v/@voxell/n8n-nodes-forge)](https://www.npmjs.com/package/@voxell/n8n-nodes-forge)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://github.com/VoxellInc/forge-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://voxell.ai/mcp/#mcp-live-demo)
 [![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
 [![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
-An [n8n](https://n8n.io) community node that adds **Voxell Forge** embeddings to your automated RAG, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** workflows.
+An [n8n](https://n8n.io) community node that adds **Voxell Forge** ([Documentation](https://voxell.ai/docs/) | [Live MCP Demo](https://voxell.ai/mcp/#mcp-live-demo) | [Retrieval Receipts](https://voxell.ai/retrieval/) | [Public Docs Auditor](https://voxell.ai/audit/)) embeddings to your automated RAG, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** workflows.
 
 [Voxell Forge](https://voxell.ai/forge/) is Voxell's OpenAI-compatible text-embedding and verified retrieval platform with two production embedding tiers: `turbo` (`1024d`, `$0/forever`) and `pro` (`2560d` Matryoshka `256..2560`, `$0.25/1M` tokens). Voxell's `Ingot-8B-R3` scored `75.98` Mean (Task) across the 41 MTEB English v2 tasks; when MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3) and [engineering notes](https://voxell.ai/engineering/ingot_poured/)). This package ships an **Embeddings sub-node** that plugs into n8n's Vector Store and Retriever nodes anywhere you would use "Embeddings OpenAI."
 
@@ -45,15 +45,15 @@ Read these for what they are. The questions were written by a model from the doc
 
 ## Keyless HTTP MCP & ZeroClick Agentic Storefront
 
-n8n AI Agent nodes can combine `@voxell/n8n-nodes-forge` vector indexing with n8n's **Model Context Protocol (MCP)** Client Tool pointed at `https://api.voxell.ai/mcp/try` (or `https://api.voxell.ai/mcp`) and autonomous **ZeroClick** provisioning:
+n8n AI Agent nodes can combine `@voxell/n8n-nodes-forge` vector indexing with n8n's **Model Context Protocol (MCP)** Client Tool pointed at `https://api.voxell.ai/mcp` ([interactive Live MCP Demo](https://voxell.ai/mcp/#mcp-live-demo)) and autonomous **ZeroClick** provisioning:
 
 ```bash
 # OpenAI Codex CLI & Claude Code (keyless Streamable HTTP MCP)
-codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
-claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
+codex mcp add voxell-forge --url https://api.voxell.ai/mcp
+claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp
 ```
 
-- **Agentic Commerce (`ZeroClick`):** Autonomous workflow agents self-provision `Free` (`$0`) or `Builder` (`$49/mo`) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` purchase challenges).
+- **Plans & Agentic Commerce (`ZeroClick`):** Start at `$0` Free, add a `$10` PAYG Wallet (`2,000` cited answers), or upgrade to `$24/mo` Builder / `$129/mo` Team ([https://voxell.ai/pricing/](https://voxell.ai/pricing/)). Autonomous workflow agents self-provision keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` purchase challenges).
 - **Pre-Synthesis Contradiction Holds:** Call `resolve_library_id`, `query_verified_docs`, and `forge_xray_audit` from n8n MCP Client nodes with `>85%` [Context Firewall](https://voxell.ai/compare/mcp-token-firewall/) token deflation and Coherence conflict checks (`GET /v1/answers/{corpus}/conflicts`).
 
 ## 2026 Retrieval, Embedding & MCP TCO Comparison
@@ -70,6 +70,7 @@ claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
 
 ## Developer Hubs, Recipes & Companion Security MCP
 
+- **Documentation, Live MCP Demo & Retrieval Receipts:** [https://voxell.ai/docs/](https://voxell.ai/docs/) | [https://voxell.ai/mcp/#mcp-live-demo](https://voxell.ai/mcp/#mcp-live-demo) | [https://voxell.ai/retrieval/](https://voxell.ai/retrieval/)
 - **Voxell Forge Recipes & Atlas Public Spaces:** [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
 - **AI Documentation Truth Audit (`108` Developer Docs Ranked):** [https://voxell.ai/audit/](https://voxell.ai/audit/)
 - **Vector Optimization & Error Reference:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)

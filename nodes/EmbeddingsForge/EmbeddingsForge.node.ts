@@ -84,7 +84,7 @@ export class EmbeddingsForge implements INodeType {
 			categories: ['AI'],
 			subcategories: { AI: ['Embeddings'] },
 			resources: {
-				primaryDocumentation: [{ url: 'https://voxell.ai/forge' }],
+				primaryDocumentation: [{ url: 'https://voxell.ai/docs/' }],
 			},
 		},
 		properties: [

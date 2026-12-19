@@ -10,7 +10,7 @@ export class ForgeApi implements ICredentialType {
 
 	displayName = 'Forge API';
 
-	documentationUrl = 'https://voxell.ai/forge';
+	documentationUrl = 'https://voxell.ai/docs/';
 
 	properties: INodeProperties[] = [
 		{
